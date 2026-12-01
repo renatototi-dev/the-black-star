@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Estrela Negra · The Black Star</title>
-<meta name="description" content="Um roguelike de terror em primeira pessoa. Desça sob a estrela que não se move. Grátis para Windows.">
+<meta name="description" content="Um roguelike de terror em primeira pessoa. Desça sob a estrela que não se move. Grátis para Windows e Linux.">
 <meta property="og:title" content="A Estrela Negra · The Black Star">
-<meta property="og:description" content="Um roguelike de terror em primeira pessoa. Grátis para Windows.">
+<meta property="og:description" content="Um roguelike de terror em primeira pessoa. Grátis para Windows e Linux.">
 <meta property="og:image" content="https://renatototi-dev.github.io/the-black-star/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,6 +70,10 @@ html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { b
   box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 8px 30px rgba(216,166,87,.25);
   transition: transform .15s, box-shadow .15s;
 }
+.dl { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn.alt { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.btn.alt:hover { box-shadow: inset 0 0 0 1px var(--torch), 0 10px 36px rgba(240,138,44,.2); color: var(--torch); }
+.os { font-family: "Cinzel", serif; font-size: 17px; letter-spacing: .08em; color: var(--gold); max-width: 36em; margin: 28px auto 14px; text-align: left; }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 10px 36px rgba(240,138,44,.4); }
 .btn svg { width: 18px; height: 18px; }
 .meta { margin-top: 14px; font-size: 15px; color: var(--ink-dim); }
@@ -141,11 +145,17 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
     <span lang="pt">Há um ano, alguém que você ama entrou na areia com a última expedição. A última carta dizia: “A estrela de que falam é real. Não se move.”</span>
     <span lang="en">A year ago, someone you love walked into the sand with the last expedition. The last letter said: “The star they talk about is real. It does not move.”</span>
   </p>
+  <div class="dl">
   <a class="btn js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
     <span lang="pt">Baixar para Windows</span><span lang="en">Download for Windows</span>
   </a>
-  <p class="meta"><span lang="pt">Grátis · Windows 10/11 64-bit · em português e inglês · em desenvolvimento</span><span lang="en">Free · Windows 10/11 64-bit · in English and Portuguese · work in progress</span></p>
+  <a class="btn alt js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+    <span lang="pt">Baixar para Linux</span><span lang="en">Download for Linux</span>
+  </a>
+  </div>
+  <p class="meta"><span lang="pt">Grátis · Windows e Linux, 64-bit · em português e inglês · em desenvolvimento</span><span lang="en">Free · Windows and Linux, 64-bit · in English and Portuguese · work in progress</span></p>
 </header>
 
 <section id="projeto" class="hobby">
@@ -198,8 +208,9 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 <div class="band">
   <section id="instalar">
     <h2><span lang="pt">Como jogar</span><span lang="en">How to play</span></h2>
+    <p class="os">Windows</p>
     <ol class="steps" style="text-align:left">
-      <li><span lang="pt">Clique em <strong>Baixar para Windows</strong> e baixe o arquivo <code>.zip</code> da versão mais recente.</span><span lang="en">Click <strong>Download for Windows</strong> and get the <code>.zip</code> of the latest version.</span></li>
+      <li><span lang="pt">Na página de downloads, baixe o <code>rogue-…-windows.zip</code> da versão mais recente.</span><span lang="en">On the downloads page, get <code>rogue-…-windows.zip</code> from the latest version.</span></li>
       <li><span lang="pt">Descompacte o zip em uma pasta qualquer (botão direito → Extrair tudo).</span><span lang="en">Unzip it into any folder (right-click → Extract All).</span></li>
       <li><span lang="pt">Dê dois cliques em <code>rogue-….exe</code>. Não precisa instalar nada.</span><span lang="en">Double-click <code>rogue-….exe</code>. Nothing to install.</span></li>
     </ol>
@@ -207,10 +218,16 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
       <span lang="pt"><strong>O Windows pode mostrar “O Windows protegeu o computador”.</strong> Isso acontece com qualquer programa pequeno que não tem certificado pago de assinatura. Clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>. O jogo não pede permissão de administrador e não acessa a internet.</span>
       <span lang="en"><strong>Windows may say “Windows protected your PC”.</strong> That happens with any small program without a paid signing certificate. Click <em>More info</em>, then <em>Run anyway</em>. The game asks for no admin rights and never goes online.</span>
     </div>
+    <p class="os">Linux</p>
+    <ol class="steps" style="text-align:left">
+      <li><span lang="pt">Baixe o <code>rogue-…-linux.zip</code> (x86_64) e descompacte.</span><span lang="en">Get <code>rogue-…-linux.zip</code> (x86_64) and unzip it.</span></li>
+      <li><span lang="pt">Se o arquivo não abrir, dê permissão de execução: <code>chmod +x rogue-…</code></span><span lang="en">If it won’t start, make it executable: <code>chmod +x rogue-…</code></span></li>
+      <li><span lang="pt">Rode <code>./rogue-…</code>. Ele abre a própria janela, sem instalar nada.</span><span lang="en">Run <code>./rogue-…</code>. It opens its own window, nothing to install.</span></li>
+    </ol>
     <p class="center">
       <a class="btn js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        <span lang="pt">Baixar para Windows</span><span lang="en">Download for Windows</span>
+        <span lang="pt">Ver os downloads</span><span lang="en">See the downloads</span>
       </a>
     </p>
   </section>
