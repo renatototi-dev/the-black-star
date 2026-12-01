@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR" class="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Estrela Negra · The Black Star</title>
+<meta name="description" content="Um roguelike de terror em primeira pessoa. Desça sob a estrela que não se move. Grátis para Windows.">
+<meta property="og:title" content="A Estrela Negra · The Black Star">
+<meta property="og:description" content="Um roguelike de terror em primeira pessoa. Grátis para Windows.">
+<meta property="og:image" content="https://renatototi-dev.github.io/the-black-star/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+@font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fonts/EBGaramond.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --bg: #120f0c;
+  --bg-2: #1b1712;
+  --ink: #e8dcc6;
+  --ink-dim: #b3a58c;
+  --gold: #d8a657;
+  --line: #3a3127;
+  --torch: #f08a2c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "EB Garamond", Georgia, serif; font-size: 20px; line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--gold); }
+
+/* language switch: only one language shows */
+html.pt [lang="en"], html.en [lang="pt"] { display: none !important; }
+
+.lang-switch {
+  position: fixed; top: 14px; right: 16px; z-index: 10;
+  display: flex; gap: 2px; background: rgba(18,15,12,.7); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; backdrop-filter: blur(4px);
+}
+.lang-switch button {
+  font: 600 13px/1 "Cinzel", serif; letter-spacing: .08em; color: var(--ink-dim);
+  background: none; border: 0; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+}
+html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { background: var(--gold); color: #1a140d; }
+
+/* hero */
+.hero {
+  min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  text-align: center; padding: 80px 16px 56px;
+  background:
+    linear-gradient(to bottom, rgba(18,15,12,0) 40%, rgba(18,15,12,.85) 80%, var(--bg) 100%),
+    url("img/star.jpg") center 30% / cover no-repeat;
+}
+.hero h1 {
+  font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .12em;
+  font-size: clamp(40px, 8vw, 92px); line-height: 1.05; margin: 0 0 12px;
+  text-shadow: 0 2px 24px rgba(0,0,0,.8);
+}
+.hero .sub { font-family: "Cinzel", serif; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-dim); font-size: 14px; margin: 0 0 28px; }
+.hero .quote { font-style: italic; font-size: clamp(20px, 2.6vw, 26px); max-width: 34em; margin: 0 auto 36px; color: var(--ink); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font: 700 16px/1 "Cinzel", serif; letter-spacing: .1em;
+  background: var(--gold); color: #1a140d; padding: 16px 28px; border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 8px 30px rgba(216,166,87,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 10px 36px rgba(240,138,44,.4); }
+.btn svg { width: 18px; height: 18px; }
+.meta { margin-top: 14px; font-size: 15px; color: var(--ink-dim); }
+
+/* sections */
+section { max-width: 1040px; margin: 0 auto; padding: 72px 16px; }
+h2 {
+  font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .1em; font-size: clamp(24px, 3.4vw, 34px);
+  margin: 0 0 28px; color: var(--ink); text-align: center;
+}
+h2::after { content: ""; display: block; width: 60px; height: 1px; background: var(--gold); margin: 16px auto 0; }
+.lede { max-width: 38em; margin: 0 auto; text-align: center; color: var(--ink); }
+
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; }
+.shots figure { margin: 0; }
+.shots img { border: 1px solid var(--line); border-radius: 3px; width: 100%; aspect-ratio: 960/560; object-fit: cover; }
+.shots figcaption { font-size: 15px; color: var(--ink-dim); margin-top: 6px; font-style: italic; }
+.shots .wide { grid-column: 1 / -1; }
+.shots .wide img { aspect-ratio: 16/7; object-position: center 60%; }
+
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+.feature h3 { font-family: "Cinzel", serif; font-size: 18px; letter-spacing: .06em; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
+.feature p { margin: 0; color: var(--ink); }
+
+.band {
+  background: linear-gradient(to bottom, var(--bg), rgba(18,15,12,.78) 20%, rgba(18,15,12,.78) 80%, var(--bg)),
+              url("img/camp.jpg") center / cover no-repeat;
+}
+.band section { text-align: center; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 auto; max-width: 36em; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--gold); color: var(--gold); font: 600 15px/28px "Cinzel", serif; text-align: center;
+}
+.note {
+  max-width: 36em; margin: 18px auto 0; padding: 16px 20px; border-left: 2px solid var(--gold);
+  background: var(--bg-2); font-size: 17px; color: var(--ink-dim); text-align: left;
+}
+code { font-family: inherit; font-weight: 600; color: var(--ink); }
+.note strong { color: var(--ink); }
+.center { text-align: center; margin-top: 32px; }
+
+footer { border-top: 1px solid var(--line); padding: 40px 16px 56px; text-align: center; font-size: 15px; color: var(--ink-dim); }
+footer p { max-width: 44em; margin: 0 auto 10px; }
+
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .shots, .features { grid-template-columns: 1fr; }
+  section { padding: 56px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Idioma / Language">
+  <button type="button" data-lang="pt">PT</button>
+  <button type="button" data-lang="en">EN</button>
+</div>
+
+<header class="hero">
+  <h1><span lang="pt">A Estrela Negra</span><span lang="en">The Black Star</span></h1>
+  <p class="sub"><span lang="pt">um roguelike de terror em primeira pessoa</span><span lang="en">a first-person horror roguelike</span></p>
+  <p class="quote">
+    <span lang="pt">Há um ano, alguém que você ama entrou na areia com a última expedição. A última carta dizia: “A estrela de que falam é real. Não se move.”</span>
+    <span lang="en">A year ago, someone you love walked into the sand with the last expedition. The last letter said: “The star they talk about is real. It does not move.”</span>
+  </p>
+  <a class="btn js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+    <span lang="pt">Baixar para Windows</span><span lang="en">Download for Windows</span>
+  </a>
+  <p class="meta"><span lang="pt">Grátis · Windows 10/11 64-bit · em português e inglês</span><span lang="en">Free · Windows 10/11 64-bit · in English and Portuguese</span></p>
+</header>
+
+<section id="sobre">
+  <h2><span lang="pt">A descida</span><span lang="en">The descent</span></h2>
+  <p class="lede">
+    <span lang="pt">No acampamento abandonado há uma escada que desce para dentro da rocha. Você leva uma tocha, o diário de quem foi antes de você e o que tiver coragem de aprender. Cada nível guarda uma parte da história, e cada descida é diferente da anterior.</span>
+    <span lang="en">In the abandoned camp a stairway leads down into the rock. You carry a torch, the journal of the one who went before you, and whatever you dare to learn. Every level keeps a piece of the story, and no two descents are the same.</span>
+  </p>
+  <div class="shots">
+    <figure class="wide">
+      <img src="img/stairs.jpg" alt="" loading="lazy">
+    </figure>
+    <figure>
+      <img src="img/shot-corridor.jpg" alt="Captura do jogo: corredor de pedra iluminado por uma tocha" loading="lazy">
+      <figcaption><span lang="pt">No jogo: um corredor, à luz da tocha.</span><span lang="en">In game: a corridor by torchlight.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/shot-room.jpg" alt="Captura do jogo: sala de pedra com uma estátua e uma urna" loading="lazy">
+      <figcaption><span lang="pt">No jogo: uma das salas do primeiro nível.</span><span lang="en">In game: one of the first level’s rooms.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="jogo">
+  <h2><span lang="pt">O que esperar</span><span lang="en">What to expect</span></h2>
+  <div class="features">
+    <div class="feature">
+      <h3><span lang="pt">Pintado à mão</span><span lang="en">Hand-painted</span></h3>
+      <p><span lang="pt">Um mundo em primeira pessoa feito de paredes, objetos e figuras pintados, iluminado só pela sua tocha.</span><span lang="en">A first-person world of painted walls, objects and figures, lit only by your torch.</span></p>
+    </div>
+    <div class="feature">
+      <h3><span lang="pt">Use fones de ouvido</span><span lang="en">Wear headphones</span></h3>
+      <p><span lang="pt">Os sons são gravações reais. Passos que viram a esquina, coisas atrás da parede. Ouvir bem é metade do jogo.</span><span lang="en">The sounds are real recordings. Footsteps round the corner, things behind the wall. Listening well is half the game.</span></p>
+    </div>
+    <div class="feature">
+      <h3><span lang="pt">O que mora lá embaixo segue regras</span><span lang="en">What lives below follows rules</span></h3>
+      <p><span lang="pt">Nada ali é aleatório. Observe, aprenda como cada coisa age e o que a detém. Quem não aprende, não volta.</span><span lang="en">Nothing down there is random. Watch, learn how each thing behaves and what stops it. Those who don’t learn don’t come back.</span></p>
+    </div>
+    <div class="feature">
+      <h3><span lang="pt">Saber é avançar</span><span lang="en">Knowing is progress</span></h3>
+      <p><span lang="pt">Seu progresso é o que você descobre. Quem corre direto para o fundo pode chegar lá, mas não vai entender o que encontrou.</span><span lang="en">Your progress is what you uncover. Rush to the bottom and you may get there, but you won’t understand what you find.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <section id="instalar">
+    <h2><span lang="pt">Como jogar</span><span lang="en">How to play</span></h2>
+    <ol class="steps" style="text-align:left">
+      <li><span lang="pt">Clique em <strong>Baixar para Windows</strong> e baixe o arquivo <code>.zip</code> da versão mais recente.</span><span lang="en">Click <strong>Download for Windows</strong> and get the <code>.zip</code> of the latest version.</span></li>
+      <li><span lang="pt">Descompacte o zip em uma pasta qualquer (botão direito → Extrair tudo).</span><span lang="en">Unzip it into any folder (right-click → Extract All).</span></li>
+      <li><span lang="pt">Dê dois cliques em <code>rogue-….exe</code>. Não precisa instalar nada.</span><span lang="en">Double-click <code>rogue-….exe</code>. Nothing to install.</span></li>
+    </ol>
+    <div class="note">
+      <span lang="pt"><strong>O Windows pode mostrar “O Windows protegeu o computador”.</strong> Isso acontece com qualquer jogo independente que não tem certificado pago de assinatura. Clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>. O jogo não pede permissão de administrador e não acessa a internet.</span>
+      <span lang="en"><strong>Windows may say “Windows protected your PC”.</strong> That happens with any independent game without a paid signing certificate. Click <em>More info</em>, then <em>Run anyway</em>. The game asks for no admin rights and never goes online.</span>
+    </div>
+    <p class="center">
+      <a class="btn js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        <span lang="pt">Baixar para Windows</span><span lang="en">Download for Windows</span>
+      </a>
+    </p>
+  </section>
+</div>
+
+<footer>
+  <p><span lang="pt">Um jogo independente de Renato, feito em Rust.</span><span lang="en">An independent game by Renato, made in Rust.</span></p>
+  <p><span lang="pt">Sons de Kenney (CC0), Pixabay e dos Sonniss GDC Game Audio Bundles. Fontes Cinzel e EB Garamond (SIL Open Font License). Créditos completos acompanham o jogo.</span><span lang="en">Sounds by Kenney (CC0), Pixabay and the Sonniss GDC Game Audio Bundles. Cinzel and EB Garamond fonts (SIL Open Font License). Full credits ship with the game.</span></p>
+  <p><a href="https://github.com/renatototi-dev/the-black-star/releases"><span lang="pt">Todas as versões</span><span lang="en">All versions</span></a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function set(lang) {
+    root.className = lang;
+    root.lang = lang === "pt" ? "pt-BR" : "en";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  set(saved || ((navigator.language || "").toLowerCase().indexOf("pt") === 0 ? "pt" : "en"));
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.getAttribute("data-lang")); });
+  });
+})();
+</script>
+</body>
+</html>
