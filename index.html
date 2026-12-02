@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Estrela Negra · The Black Star</title>
-<meta name="description" content="Um roguelike de terror em primeira pessoa. Desça sob a estrela que não se move. Grátis para Windows e Linux.">
+<meta name="description" content="Um roguelike de terror em primeira pessoa. Desça sete níveis sob a estrela que não se move. Grátis para Windows e Linux.">
 <meta property="og:title" content="A Estrela Negra · The Black Star">
 <meta property="og:description" content="Um roguelike de terror em primeira pessoa. Grátis para Windows e Linux.">
 <meta property="og:image" content="https://renatototi-dev.github.io/the-black-star/img/og.jpg">
@@ -37,7 +37,7 @@ a { color: var(--gold); }
 html.pt [lang="en"], html.en [lang="pt"] { display: none !important; }
 
 .lang-switch {
-  position: fixed; top: 14px; right: 16px; z-index: 10;
+  position: fixed; top: 14px; right: 16px; z-index: 20;
   display: flex; gap: 2px; background: rgba(18,15,12,.7); border: 1px solid var(--line);
   border-radius: 999px; padding: 3px; backdrop-filter: blur(4px);
 }
@@ -49,8 +49,8 @@ html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { b
 
 /* hero */
 .hero {
-  min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-  text-align: center; padding: 80px 16px 56px;
+  position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  text-align: center; padding: 80px 16px 56px; overflow: hidden;
   background:
     linear-gradient(to bottom, rgba(18,15,12,0) 40%, rgba(18,15,12,.85) 80%, var(--bg) 100%),
     url("img/star.jpg") center 30% / cover no-repeat;
@@ -70,18 +70,23 @@ html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { b
   box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 8px 30px rgba(216,166,87,.25);
   transition: transform .15s, box-shadow .15s;
 }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 10px 36px rgba(240,138,44,.4); }
+.btn svg { width: 18px; height: 18px; }
 .dl { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .btn.alt { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .btn.alt:hover { box-shadow: inset 0 0 0 1px var(--torch), 0 10px 36px rgba(240,138,44,.2); color: var(--torch); }
-.os { font-family: "Cinzel", serif; font-size: 17px; letter-spacing: .08em; color: var(--gold); max-width: 36em; margin: 28px auto 14px; text-align: left; }
+.meta { margin-top: 14px; font-size: 15px; color: var(--ink-dim); }
 .release { margin: 6px 0 0; font-size: 15px; color: var(--ink-dim); }
 .release strong { color: var(--gold); font-weight: 600; }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 10px 36px rgba(240,138,44,.4); }
-.btn svg { width: 18px; height: 18px; }
-.meta { margin-top: 14px; font-size: 15px; color: var(--ink-dim); }
+.down {
+  margin-top: 30px; color: var(--ink-dim); text-decoration: none; font: 600 12px/1 "Cinzel", serif; letter-spacing: .3em;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: .8;
+}
+.down::after { content: ""; width: 1px; height: 38px; background: linear-gradient(var(--gold), transparent); animation: drip 2.4s ease-in-out infinite; }
+@keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* sections */
-section { max-width: 1040px; margin: 0 auto; padding: 72px 16px; }
+section { max-width: 1100px; margin: 0 auto; padding: 80px 16px; }
 h2 {
   font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .1em; font-size: clamp(24px, 3.4vw, 34px);
   margin: 0 0 28px; color: var(--ink); text-align: center;
@@ -91,25 +96,57 @@ h2::after { content: ""; display: block; width: 60px; height: 1px; background: v
 .hobby p { max-width: 36em; margin: 0 auto; padding: 18px 22px; border: 1px solid var(--line); border-radius: 4px; text-align: center; color: var(--ink-dim); font-size: 18px; }
 .hobby strong { color: var(--ink); font-weight: 600; }
 .lede { max-width: 38em; margin: 0 auto; text-align: center; color: var(--ink); }
+.wide-shot { margin: 44px 0 0; }
+.wide-shot img { width: 100%; aspect-ratio: 16/7; object-fit: cover; object-position: center 60%; border: 1px solid var(--line); border-radius: 3px; }
 
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; }
-.shots figure { margin: 0; }
-.shots img { border: 1px solid var(--line); border-radius: 3px; width: 100%; aspect-ratio: 960/560; object-fit: cover; }
-.shots figcaption { font-size: 15px; color: var(--ink-dim); margin-top: 6px; font-style: italic; }
-.shots .wide { grid-column: 1 / -1; }
-.shots .wide img { aspect-ratio: 16/7; object-position: center 60%; }
+/* the seven levels */
+.levels { display: flex; flex-direction: column; gap: 64px; margin-top: 56px; }
+.level { display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: center; }
+.level:nth-child(even) { grid-template-columns: 1fr 1.45fr; }
+.level:nth-child(even) .shot { order: 2; }
+.shot { position: relative; margin: 0; cursor: zoom-in; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform 1.2s ease, filter 1.2s ease; filter: brightness(.88); }
+.shot:hover img { transform: scale(1.03); filter: brightness(1); }
+.level .num { font: 600 13px/1 "Cinzel", serif; letter-spacing: .35em; color: var(--gold); text-transform: uppercase; margin: 0 0 10px; }
+.level h3 { font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); letter-spacing: .05em; margin: 0 0 14px; line-height: 1.2; }
+.level .room { font: 600 14px/1.3 "Cinzel", serif; letter-spacing: .12em; color: var(--ink-dim); text-transform: uppercase; margin: 0 0 8px; }
+.level blockquote { margin: 0; padding-left: 18px; border-left: 1px solid var(--gold); font-style: italic; color: var(--ink); }
 
-.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+/* what lives below */
+.below { background: linear-gradient(to bottom, var(--bg), #0c0a08 18%, #0c0a08 82%, var(--bg)); }
+.creatures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 44px; }
+.creature { grid-column: span 2; margin: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+.creature:nth-child(4) { grid-column: 2 / span 2; }
+.creature .shot { border: 0; border-radius: 0; }
+.creature .shot img { aspect-ratio: 4/3; }
+.creature figcaption { padding: 16px 18px 20px; }
+.creature h3 { font: 600 17px/1.3 "Cinzel", serif; letter-spacing: .08em; color: var(--gold); margin: 0 0 8px; }
+.creature p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-dim); font-style: italic; }
+.rule { max-width: 34em; margin: 40px auto 0; text-align: center; color: var(--ink); }
+
+/* more rooms */
+.more { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 40px; }
+.more .shot { grid-column: span 2; }
+.more .shot:nth-child(1), .more .shot:nth-child(2) { grid-column: span 3; }
+.more figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; font-size: 15px; line-height: 1.4;
+  background: linear-gradient(transparent, rgba(10,8,6,.92)); color: var(--ink); font-style: italic;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+}
+.more figcaption b { display: block; font: 600 12px/1.4 "Cinzel", serif; font-style: normal; letter-spacing: .14em; color: var(--gold); text-transform: uppercase; }
+.more .shot:hover figcaption, .more .shot:focus-visible figcaption { opacity: 1; transform: none; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
 .feature h3 { font-family: "Cinzel", serif; font-size: 18px; letter-spacing: .06em; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
-.feature p { margin: 0; color: var(--ink); }
+.feature p { margin: 0; color: var(--ink); font-size: 18px; }
 
 .band {
   background: linear-gradient(to bottom, var(--bg), rgba(18,15,12,.78) 20%, rgba(18,15,12,.78) 80%, var(--bg)),
               url("img/camp.jpg") center / cover no-repeat;
 }
 .band section { text-align: center; }
-
-.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 auto; max-width: 36em; }
+.os { font-family: "Cinzel", serif; font-size: 17px; letter-spacing: .08em; color: var(--gold); max-width: 36em; margin: 28px auto 14px; text-align: left; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 auto; max-width: 36em; text-align: left; }
 .steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
 .steps li::before {
   content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%;
@@ -126,10 +163,35 @@ code { font-family: inherit; font-weight: 600; color: var(--ink); }
 footer { border-top: 1px solid var(--line); padding: 40px 16px 56px; text-align: center; font-size: 15px; color: var(--ink-dim); }
 footer p { max-width: 44em; margin: 0 auto 10px; }
 
-@media (max-width: 720px) {
+/* the picture, large */
+.lightbox { position: fixed; inset: 0; z-index: 30; background: rgba(6,5,4,.94); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 86vh; border: 1px solid var(--line); box-shadow: 0 20px 80px #000; }
+.lightbox p { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0 auto; max-width: 40em; padding: 0 16px; text-align: center; font-style: italic; color: var(--ink-dim); font-size: 17px; }
+
+/* rising into the light as you scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.seen { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .down::after { animation: none; }
+  .shot img { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .level, .level:nth-child(even) { grid-template-columns: 1fr; gap: 18px; }
+  .level:nth-child(even) .shot { order: 0; }
+  .creatures { grid-template-columns: 1fr 1fr; }
+  .creature, .creature:nth-child(4) { grid-column: auto; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .more { grid-template-columns: 1fr 1fr; }
+  .more .shot, .more .shot:nth-child(1), .more .shot:nth-child(2) { grid-column: auto; }
+  .more figcaption { opacity: 1; transform: none; }
+}
+@media (max-width: 560px) {
   body { font-size: 18px; }
-  .shots, .features { grid-template-columns: 1fr; }
   section { padding: 56px 16px; }
+  .creatures, .features, .more { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -159,51 +221,170 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
   </div>
   <p class="meta"><span lang="pt">Grátis · Windows e Linux, 64-bit · em português e inglês · em desenvolvimento</span><span lang="en">Free · Windows and Linux, 64-bit · in English and Portuguese · work in progress</span></p>
   <p class="release" id="release" hidden><span lang="pt">Última versão: <strong class="r-ver"></strong> · publicada em <span class="r-date-pt"></span></span><span lang="en">Latest version: <strong class="r-ver"></strong> · released <span class="r-date-en"></span></span></p>
+  <a class="down" href="#descida"><span lang="pt">Desça</span><span lang="en">Go down</span></a>
 </header>
 
 <section id="projeto" class="hobby">
   <p><span lang="pt"><strong>Um projeto pessoal, feito por passatempo.</strong> A Estrela Negra é um jogo que faço nas horas vagas, por gosto, e que ainda está em construção. Ele muda a cada versão, tem arestas por aparar e não é um produto pronto. Se você jogar, qualquer impressão é muito bem-vinda.</span><span lang="en"><strong>A personal project, made as a hobby.</strong> The Black Star is something I build in my spare time, for the fun of it, and it is still taking shape. It changes with every version, has rough edges and isn’t a finished product. If you play it, any thoughts are very welcome.</span></p>
 </section>
 
-<section id="sobre">
-  <h2><span lang="pt">A descida</span><span lang="en">The descent</span></h2>
-  <p class="lede">
-    <span lang="pt">No acampamento abandonado há uma escada que desce para dentro da rocha. Você leva uma tocha, o diário de quem foi antes de você e o que tiver coragem de aprender. Cada nível guarda uma parte da história, e cada descida é diferente da anterior.</span>
-    <span lang="en">In the abandoned camp a stairway leads down into the rock. You carry a torch, the journal of the one who went before you, and whatever you dare to learn. Every level keeps a piece of the story, and no two descents are the same.</span>
+<section id="descida">
+  <h2 class="reveal"><span lang="pt">A descida</span><span lang="en">The descent</span></h2>
+  <p class="lede reveal">
+    <span lang="pt">No acampamento abandonado há uma escada que desce para dentro da rocha. Você leva uma tocha, o diário de quem foi antes de você e o que tiver coragem de aprender. São sete níveis, e cada um guarda uma parte da história.</span>
+    <span lang="en">In the abandoned camp a stairway leads down into the rock. You carry a torch, the journal of the one who went before you, and whatever you dare to learn. There are seven levels, and every one keeps a piece of the story.</span>
   </p>
-  <div class="shots">
-    <figure class="wide">
-      <img src="img/stairs.jpg" alt="" loading="lazy">
+  <figure class="wide-shot reveal"><img src="img/stairs.jpg" alt="" loading="lazy"></figure>
+
+  <div class="levels">
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-workers-tomb.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível I</span><span lang="en">Level I</span></p>
+        <h3><span lang="pt">A Descida dos Trabalhadores</span><span lang="en">The Workers’ Descent</span></h3>
+        <p class="room"><span lang="pt">Túmulo dos trabalhadores</span><span lang="en">The workers’ tomb</span></p>
+        <blockquote><span lang="pt">Centenas de covas estreitas cavadas no chão, cada uma com uma marca de contagem em cima. As marcas dão a volta nas quatro paredes.</span><span lang="en">Hundreds of narrow graves cut in the floor, each with a tally mark over it. The marks go round all four walls.</span></blockquote>
+      </div>
+    </article>
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-ten-thousand-lines.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível II</span><span lang="en">Level II</span></p>
+        <h3><span lang="pt">O Salão dos Escribas</span><span lang="en">The Scribes’ Hall</span></h3>
+        <p class="room"><span lang="pt">O salão das dez mil linhas</span><span lang="en">The hall of ten thousand lines</span></p>
+        <blockquote><span lang="pt">Mesas baixas em fileiras, com papiro acumulado por cima feito areia, empilhado até a altura de uma pessoa em pé. Toda folha traz a mesma linha.</span><span lang="en">Low desks in rows, papyrus drifted over them like sand, stacked to the height of a standing person. Every sheet bears the same line.</span></blockquote>
+      </div>
+    </article>
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-linen.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível III</span><span lang="en">Level III</span></p>
+        <h3><span lang="pt">A Casa de Embalsamar</span><span lang="en">The Embalming House</span></h3>
+        <p class="room"><span lang="pt">Sala do linho</span><span lang="en">The linen room</span></p>
+        <blockquote><span lang="pt">Linho pendurado do teto em tiras compridas, mexendo sem que haja vento. Alguma coisa roça em você ali no meio.</span><span lang="en">Linen hangs from the ceiling in long strips, stirring though there’s no wind. Something brushes past you in it.</span></blockquote>
+      </div>
+    </article>
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-sealed-door.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível IV</span><span lang="en">Level IV</span></p>
+        <h3><span lang="pt">A Porta Lacrada</span><span lang="en">The Sealed Door</span></h3>
+        <p class="room"><span lang="pt">Porta lacrada</span><span lang="en">The sealed door</span></p>
+        <blockquote><span lang="pt">Uma porta tapada com pedra, deste lado. Há marcas de mãos no reboco, e também estão deste lado.</span><span lang="en">A doorway filled in with stone, from this side. There are handprints in the plaster, and they are on this side too.</span></blockquote>
+      </div>
+    </article>
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-mourners.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível V</span><span lang="en">Level V</span></p>
+        <h3><span lang="pt">O Salão do Sol</span><span lang="en">The Hall of the Sun</span></h3>
+        <p class="room"><span lang="pt">Salão das carpideiras</span><span lang="en">The hall of mourners</span></p>
+        <blockquote><span lang="pt">Estátuas de carpideiras, braços erguidos, bocas abertas. Alguém tapou as bocas com areia.</span><span lang="en">Statues of mourners, arms raised, mouths open. Someone has stopped their mouths with sand.</span></blockquote>
+      </div>
+    </article>
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-chapel-eye.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível VI</span><span lang="en">Level VI</span></p>
+        <h3><span lang="pt">O Poço da Estrela</span><span lang="en">The Star-Shaft</span></h3>
+        <p class="room"><span lang="pt">Capela do olho</span><span lang="en">The chapel of the eye</span></p>
+        <blockquote><span lang="pt">Um altar debaixo de um olho pintado que cobre o teto inteiro. Dá para sentir na nuca, mesmo de olhos fechados.</span><span lang="en">An altar under a painted eye that covers the whole ceiling. You can feel it on the back of your neck even with your eyes shut.</span></blockquote>
+      </div>
+    </article>
+    <article class="level reveal">
+      <figure class="shot"><img src="img/room-sarcophagi.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="num"><span lang="pt">Nível VII</span><span lang="en">Level VII</span></p>
+        <h3><span lang="pt">O Ouvido</span><span lang="en">The Ear</span></h3>
+        <p class="room"><span lang="pt">Câmara dos sarcófagos</span><span lang="en">The chamber of sarcophagi</span></p>
+        <blockquote><span lang="pt">Sarcófagos de pé em volta das paredes, como convidados numa festa. Algumas tampas estão só um pouquinho abertas.</span><span lang="en">Sarcophagi stand upright round the walls like guests at a party. Some lids are very slightly open.</span></blockquote>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="below">
+<section id="moradores">
+  <h2 class="reveal"><span lang="pt">O que mora lá embaixo</span><span lang="en">What lives below</span></h2>
+  <p class="lede reveal"><span lang="pt">Cada um tem seu som, seus passos e suas regras. Nenhum deles é invencível, mas nenhum deles se vence correndo.</span><span lang="en">Each has its own sound, its own footsteps and its own rules. None of them is unbeatable, and none of them is beaten by running.</span></p>
+  <div class="creatures">
+    <figure class="creature reveal">
+      <div class="shot"><img src="img/creature-unwound.jpg" alt="" loading="lazy"></div>
+      <figcaption>
+        <h3><span lang="pt">O desenrolado</span><span lang="en">The unwound</span></h3>
+        <p><span lang="pt">Algo envolto em linho velho está na parede do fundo. As faixas se arrastam atrás dele pelo chão, e continuam, virando a esquina. Ainda está se desenrolando.</span><span lang="en">Something wrapped in old linen stands at the far wall. Its wrappings trail behind it across the floor, and keep going, round the corner. It is still unwinding.</span></p>
+      </figcaption>
     </figure>
-    <figure>
-      <img src="img/shot-corridor.jpg" alt="Captura do jogo: corredor de pedra iluminado por uma tocha" loading="lazy">
-      <figcaption><span lang="pt">No jogo: um corredor, à luz da tocha.</span><span lang="en">In game: a corridor by torchlight.</span></figcaption>
+    <figure class="creature reveal">
+      <div class="shot"><img src="img/creature-chorus.jpg" alt="" loading="lazy"></div>
+      <figcaption>
+        <h3><span lang="pt">O coro canópico</span><span lang="en">The canopic chorus</span></h3>
+        <p><span lang="pt">Quatro jarros em fila, lacrados com chumbo. As tampas são rostos esculpidos, de boca um pouco aberta, como no meio de uma nota. Os rostos estão virados para você, cantarolando.</span><span lang="en">Four jars stand in a row, sealed with lead. Their lids are carved as faces, mouths a little open, as if in the middle of a note. The faces are turned toward you, and humming.</span></p>
+      </figcaption>
     </figure>
-    <figure>
-      <img src="img/shot-room.jpg" alt="Captura do jogo: sala de pedra com uma estátua e uma urna" loading="lazy">
-      <figcaption><span lang="pt">No jogo: uma das salas do primeiro nível.</span><span lang="en">In game: one of the first level’s rooms.</span></figcaption>
+    <figure class="creature reveal">
+      <div class="shot"><img src="img/creature-listener.jpg" alt="" loading="lazy"></div>
+      <figcaption>
+        <h3><span lang="pt">Aquele que escuta</span><span lang="en">The one that listens</span></h3>
+        <p><span lang="pt">No escuro você tomou a cabeça pela de um chacal. É um rosto de pedra, desbastado e desbastado até ser quase só orelha. Não está olhando para você.</span><span lang="en">From the dark you took the head for a jackal’s. It is a face of stone, cut back and back until it is nearly all ear. It is not looking at you.</span></p>
+      </figcaption>
     </figure>
+    <figure class="creature reveal">
+      <div class="shot"><img src="img/creature-scribe.jpg" alt="" loading="lazy"></div>
+      <figcaption>
+        <h3><span lang="pt">O escriba de olhos de estrela</span><span lang="en">The star-eyed scribe</span></h3>
+        <p><span lang="pt">Escreve no nada, a pena arranhando como se houvesse papel. A linha que escreve é sempre a mesma, e você percebe que está lendo.</span><span lang="en">It writes on nothing, the pen scratching as if there were paper. The line it writes is the same line, over and over, and you find you are reading it.</span></p>
+      </figcaption>
+    </figure>
+    <figure class="creature reveal">
+      <div class="shot"><img src="img/creature-lidded.jpg" alt="" loading="lazy"></div>
+      <figcaption>
+        <h3><span lang="pt">O tampado</span><span lang="en">The lidded one</span></h3>
+        <p><span lang="pt">Um sarcófago dourado está de pé contra a parede. A tampa deslizou, bem pouco. Algo na fresta está olhando para fora.</span><span lang="en">A gilded sarcophagus stands upright against the wall. The lid has slid aside, very slightly. Something in the gap is looking out.</span></p>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="rule reveal"><span lang="pt">Observe. Escute. Cada coisa tem uma fraqueza, rara e visível, e o jogo ensina cada uma antes de cobrar.</span><span lang="en">Watch. Listen. Each thing has a weakness, rare and visible, and the game teaches each one before it asks.</span></p>
+</section>
+</div>
+
+<section id="salas">
+  <h2 class="reveal"><span lang="pt">Mais salas</span><span lang="en">More rooms</span></h2>
+  <div class="more">
+    <figure class="shot reveal" tabindex="0"><img src="img/room-jars.jpg" alt="" loading="lazy"><figcaption><b><span lang="pt">A galeria dos jarros</span><span lang="en">The gallery of jars</span></b><span lang="pt">Fileiras de jarros, tampas lacradas com cera. Os mais próximos estão mornos.</span><span lang="en">Rows of jars, lids sealed with wax. The nearest are warm.</span></figcaption></figure>
+    <figure class="shot reveal" tabindex="0"><img src="img/room-star-map.jpg" alt="" loading="lazy"><figcaption><b><span lang="pt">Mapa das estrelas</span><span lang="en">The star map</span></b><span lang="pt">No meio, uma estrela negra, pintada e repintada, camada sobre camada, até saltar do reboco feito uma casca de ferida.</span><span lang="en">In the middle, one black star, painted over and over, layer on layer, until it stands out from the plaster like a scab.</span></figcaption></figure>
+    <figure class="shot reveal" tabindex="0"><img src="img/room-embalming.jpg" alt="" loading="lazy"><figcaption><b><span lang="pt">Casa de embalsamar</span><span lang="en">The embalming house</span></b><span lang="pt">Linho em rolos, resina em potes. Uma das mesas ainda está ocupada.</span><span lang="en">Linen in rolls, resin in pots. One table is still occupied.</span></figcaption></figure>
+    <figure class="shot reveal" tabindex="0"><img src="img/room-silence.jpg" alt="" loading="lazy"><figcaption><b><span lang="pt">Salão do silêncio</span><span lang="en">The hall of silence</span></b><span lang="pt">No canto alguém escreveu: NÃO DIGA NADA. ELE OUVE.</span><span lang="en">In the corner someone has written: DON’T SAY ANYTHING. IT HEARS.</span></figcaption></figure>
+    <figure class="shot reveal" tabindex="0"><img src="img/room-star-shaft.jpg" alt="" loading="lazy"><figcaption><b><span lang="pt">A câmara do poço da estrela</span><span lang="en">The star-shaft chamber</span></b><span lang="pt">Lá no alto, um ponto de preto no preto comum.</span><span lang="en">At the top, a pinprick of black in the ordinary black.</span></figcaption></figure>
   </div>
 </section>
 
 <section id="jogo">
-  <h2><span lang="pt">O que esperar</span><span lang="en">What to expect</span></h2>
-  <div class="features">
+  <h2 class="reveal"><span lang="pt">O que esperar</span><span lang="en">What to expect</span></h2>
+  <div class="features reveal">
     <div class="feature">
       <h3><span lang="pt">Pintado à mão</span><span lang="en">Hand-painted</span></h3>
       <p><span lang="pt">Um mundo em primeira pessoa feito de paredes, objetos e figuras pintados, iluminado só pela sua tocha.</span><span lang="en">A first-person world of painted walls, objects and figures, lit only by your torch.</span></p>
     </div>
     <div class="feature">
       <h3><span lang="pt">Use fones de ouvido</span><span lang="en">Wear headphones</span></h3>
-      <p><span lang="pt">Os sons são gravações reais. Passos que viram a esquina, coisas atrás da parede. Ouvir bem é metade do jogo.</span><span lang="en">The sounds are real recordings. Footsteps round the corner, things behind the wall. Listening well is half the game.</span></p>
+      <p><span lang="pt">Os sons são gravações reais, e ecoam conforme o tamanho da sala. Passos que viram a esquina, coisas atrás da parede.</span><span lang="en">The sounds are real recordings, echoing with the size of the room. Footsteps round the corner, things behind the wall.</span></p>
     </div>
     <div class="feature">
       <h3><span lang="pt">O que mora lá embaixo segue regras</span><span lang="en">What lives below follows rules</span></h3>
       <p><span lang="pt">Nada ali é aleatório. Observe, aprenda como cada coisa age e o que a detém. Quem não aprende, não volta.</span><span lang="en">Nothing down there is random. Watch, learn how each thing behaves and what stops it. Those who don’t learn don’t come back.</span></p>
     </div>
     <div class="feature">
+      <h3><span lang="pt">Um rito em cada nível</span><span lang="en">A rite on every level</span></h3>
+      <p><span lang="pt">Uma parede que responde às batidas, uma balança, poços que falam. A regra está escrita na sala e ensinada antes.</span><span lang="en">A wall that knocks back, a scale, wells that speak. The rule is written in the room, and taught before it asks.</span></p>
+    </div>
+    <div class="feature">
       <h3><span lang="pt">Saber é avançar</span><span lang="en">Knowing is progress</span></h3>
       <p><span lang="pt">Seu progresso é o que você descobre. Quem corre direto para o fundo pode chegar lá, mas não vai entender o que encontrou.</span><span lang="en">Your progress is what you uncover. Rush to the bottom and you may get there, but you won’t understand what you find.</span></p>
+    </div>
+    <div class="feature">
+      <h3><span lang="pt">Um diário, uma busca</span><span lang="en">A journal, a search</span></h3>
+      <p><span lang="pt">Você segue as anotações de quem desceu antes. As perguntas se fecham conforme você encontra as respostas.</span><span lang="en">You follow the notes of the one who went down before you. Its questions close as you find the answers.</span></p>
     </div>
   </div>
 </section>
@@ -212,9 +393,9 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
   <section id="instalar">
     <h2><span lang="pt">Como jogar</span><span lang="en">How to play</span></h2>
     <p class="os">Windows</p>
-    <ol class="steps" style="text-align:left">
+    <ol class="steps">
       <li><span lang="pt">Clique em <strong>Baixar para Windows</strong> lá no topo. Ele baixa o <code>rogue-…-windows.zip</code> da versão mais recente.</span><span lang="en">Click <strong>Download for Windows</strong> at the top. It fetches <code>rogue-…-windows.zip</code> from the latest version.</span></li>
-      <li><span lang="pt">Descompacte o zip em uma pasta qualquer (botão direito → Extrair tudo).</span><span lang="en">Unzip it into any folder (right-click → Extract All).</span></li>
+      <li><span lang="pt">Descompacte o zip em uma pasta qualquer (botão direito → Extrair tudo). Deixe todos os arquivos juntos.</span><span lang="en">Unzip it into any folder (right-click → Extract All). Keep all the files together.</span></li>
       <li><span lang="pt">Dê dois cliques em <code>rogue-….exe</code>. Não precisa instalar nada.</span><span lang="en">Double-click <code>rogue-….exe</code>. Nothing to install.</span></li>
     </ol>
     <div class="note">
@@ -222,7 +403,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
       <span lang="en"><strong>Windows may say “Windows protected your PC”.</strong> That happens with any small program without a paid signing certificate. Click <em>More info</em>, then <em>Run anyway</em>. The game asks for no admin rights and never goes online.</span>
     </div>
     <p class="os">Linux</p>
-    <ol class="steps" style="text-align:left">
+    <ol class="steps">
       <li><span lang="pt">Clique em <strong>Baixar para Linux</strong> lá no topo (o <code>rogue-…-linux.zip</code>, x86_64) e descompacte.</span><span lang="en">Click <strong>Download for Linux</strong> at the top (<code>rogue-…-linux.zip</code>, x86_64) and unzip it.</span></li>
       <li><span lang="pt">Se o arquivo não abrir, dê permissão de execução: <code>chmod +x rogue-…</code></span><span lang="en">If it won’t start, make it executable: <code>chmod +x rogue-…</code></span></li>
       <li><span lang="pt">Rode <code>./rogue-…</code>. Ele abre a própria janela, sem instalar nada.</span><span lang="en">Run <code>./rogue-…</code>. It opens its own window, nothing to install.</span></li>
@@ -237,10 +418,12 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 </div>
 
 <footer>
-  <p><span lang="pt">Um projeto pessoal de Renato, feito em Rust por passatempo.</span><span lang="en">A hobby project by Renato, made in Rust.</span></p>
+  <p><span lang="pt">Um projeto pessoal de Renato, feito em Rust por passatempo. As imagens desta página são capturas do jogo.</span><span lang="en">A hobby project by Renato, made in Rust. The pictures on this page are taken from the game.</span></p>
   <p><span lang="pt">Sons de Kenney (CC0), Pixabay e dos Sonniss GDC Game Audio Bundles. Fontes Cinzel e EB Garamond (SIL Open Font License). Créditos completos acompanham o jogo.</span><span lang="en">Sounds by Kenney (CC0), Pixabay and the Sonniss GDC Game Audio Bundles. Cinzel and EB Garamond fonts (SIL Open Font License). Full credits ship with the game.</span></p>
   <p><a href="https://github.com/renatototi-dev/the-black-star/releases"><span lang="pt">Todas as versões</span><span lang="en">All versions</span></a></p>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem / Picture"><img alt=""><p></p></div>
 
 <script>
 (function () {
@@ -256,6 +439,39 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
   document.querySelectorAll(".lang-switch button").forEach(function (b) {
     b.addEventListener("click", function () { set(b.getAttribute("data-lang")); });
   });
+})();
+
+// Rising into view as you scroll down.
+(function () {
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { items.forEach(function (e) { e.classList.add("seen"); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  items.forEach(function (e) { io.observe(e); });
+})();
+
+// Any picture, large: click it, click again (or Esc) to close.
+(function () {
+  var box = document.getElementById("lightbox"), img = box.querySelector("img"), cap = box.querySelector("p");
+  function captionFor(shot) {
+    var lang = document.documentElement.className;
+    var host = shot.closest(".level, .creature") || shot;
+    var q = host.querySelector("blockquote, figcaption p, figcaption");
+    if (!q) return "";
+    var span = q.querySelector('[lang="' + lang + '"]');
+    return (span || q).textContent.trim();
+  }
+  document.querySelectorAll(".shot").forEach(function (s) {
+    s.addEventListener("click", function () {
+      img.src = s.querySelector("img").src;
+      cap.textContent = captionFor(s);
+      box.classList.add("open");
+    });
+    s.addEventListener("keydown", function (e) { if (e.key === "Enter") s.click(); });
+  });
+  box.addEventListener("click", function () { box.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.remove("open"); });
 })();
 
 // Latest release: version, date, and direct links to each zip.
