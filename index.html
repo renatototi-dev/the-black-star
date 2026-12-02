@@ -74,6 +74,8 @@ html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { b
 .btn.alt { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .btn.alt:hover { box-shadow: inset 0 0 0 1px var(--torch), 0 10px 36px rgba(240,138,44,.2); color: var(--torch); }
 .os { font-family: "Cinzel", serif; font-size: 17px; letter-spacing: .08em; color: var(--gold); max-width: 36em; margin: 28px auto 14px; text-align: left; }
+.release { margin: 6px 0 0; font-size: 15px; color: var(--ink-dim); }
+.release strong { color: var(--gold); font-weight: 600; }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 10px 36px rgba(240,138,44,.4); }
 .btn svg { width: 18px; height: 18px; }
 .meta { margin-top: 14px; font-size: 15px; color: var(--ink-dim); }
@@ -146,16 +148,17 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
     <span lang="en">A year ago, someone you love walked into the sand with the last expedition. The last letter said: “The star they talk about is real. It does not move.”</span>
   </p>
   <div class="dl">
-  <a class="btn js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
+  <a class="btn js-download" data-os="windows" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
     <span lang="pt">Baixar para Windows</span><span lang="en">Download for Windows</span>
   </a>
-  <a class="btn alt js-download" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
+  <a class="btn alt js-download" data-os="linux" href="https://github.com/renatototi-dev/the-black-star/releases/latest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
     <span lang="pt">Baixar para Linux</span><span lang="en">Download for Linux</span>
   </a>
   </div>
   <p class="meta"><span lang="pt">Grátis · Windows e Linux, 64-bit · em português e inglês · em desenvolvimento</span><span lang="en">Free · Windows and Linux, 64-bit · in English and Portuguese · work in progress</span></p>
+  <p class="release" id="release" hidden><span lang="pt">Última versão: <strong class="r-ver"></strong> · publicada em <span class="r-date-pt"></span></span><span lang="en">Latest version: <strong class="r-ver"></strong> · released <span class="r-date-en"></span></span></p>
 </header>
 
 <section id="projeto" class="hobby">
@@ -210,7 +213,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
     <h2><span lang="pt">Como jogar</span><span lang="en">How to play</span></h2>
     <p class="os">Windows</p>
     <ol class="steps" style="text-align:left">
-      <li><span lang="pt">Na página de downloads, baixe o <code>rogue-…-windows.zip</code> da versão mais recente.</span><span lang="en">On the downloads page, get <code>rogue-…-windows.zip</code> from the latest version.</span></li>
+      <li><span lang="pt">Clique em <strong>Baixar para Windows</strong> lá no topo. Ele baixa o <code>rogue-…-windows.zip</code> da versão mais recente.</span><span lang="en">Click <strong>Download for Windows</strong> at the top. It fetches <code>rogue-…-windows.zip</code> from the latest version.</span></li>
       <li><span lang="pt">Descompacte o zip em uma pasta qualquer (botão direito → Extrair tudo).</span><span lang="en">Unzip it into any folder (right-click → Extract All).</span></li>
       <li><span lang="pt">Dê dois cliques em <code>rogue-….exe</code>. Não precisa instalar nada.</span><span lang="en">Double-click <code>rogue-….exe</code>. Nothing to install.</span></li>
     </ol>
@@ -220,7 +223,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
     </div>
     <p class="os">Linux</p>
     <ol class="steps" style="text-align:left">
-      <li><span lang="pt">Baixe o <code>rogue-…-linux.zip</code> (x86_64) e descompacte.</span><span lang="en">Get <code>rogue-…-linux.zip</code> (x86_64) and unzip it.</span></li>
+      <li><span lang="pt">Clique em <strong>Baixar para Linux</strong> lá no topo (o <code>rogue-…-linux.zip</code>, x86_64) e descompacte.</span><span lang="en">Click <strong>Download for Linux</strong> at the top (<code>rogue-…-linux.zip</code>, x86_64) and unzip it.</span></li>
       <li><span lang="pt">Se o arquivo não abrir, dê permissão de execução: <code>chmod +x rogue-…</code></span><span lang="en">If it won’t start, make it executable: <code>chmod +x rogue-…</code></span></li>
       <li><span lang="pt">Rode <code>./rogue-…</code>. Ele abre a própria janela, sem instalar nada.</span><span lang="en">Run <code>./rogue-…</code>. It opens its own window, nothing to install.</span></li>
     </ol>
@@ -253,6 +256,30 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
   document.querySelectorAll(".lang-switch button").forEach(function (b) {
     b.addEventListener("click", function () { set(b.getAttribute("data-lang")); });
   });
+})();
+
+// Latest release: version, date, and direct links to each zip.
+(function () {
+  fetch("https://api.github.com/repos/renatototi-dev/the-black-star/releases/latest", { headers: { "Accept": "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var ver = (rel.tag_name || "").replace(/^v/, "");
+      var when = new Date(rel.published_at);
+      if (!ver || isNaN(when)) return;
+      var box = document.getElementById("release");
+      box.querySelectorAll(".r-ver").forEach(function (e) { e.textContent = ver; });
+      box.querySelector(".r-date-pt").textContent = when.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+      box.querySelector(".r-date-en").textContent = when.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      box.hidden = false;
+      (rel.assets || []).forEach(function (a) {
+        ["windows", "linux"].forEach(function (os) {
+          if (a.name.indexOf("-" + os + ".zip") > 0) {
+            document.querySelectorAll('.js-download[data-os="' + os + '"]').forEach(function (b) { b.href = a.browser_download_url; });
+          }
+        });
+      });
+    })
+    .catch(function () { /* keep the plain links to the releases page */ });
 })();
 </script>
 </body>
