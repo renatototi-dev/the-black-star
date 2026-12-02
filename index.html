@@ -114,14 +114,9 @@ h2::after { content: ""; display: block; width: 60px; height: 1px; background: v
 
 /* what lives below */
 .below { background: linear-gradient(to bottom, var(--bg), #0c0a08 18%, #0c0a08 82%, var(--bg)); }
-.creatures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 44px; }
-.creature { grid-column: span 2; margin: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
-.creature:nth-child(4) { grid-column: 2 / span 2; }
-.creature .shot { border: 0; border-radius: 0; }
-.creature .shot img { aspect-ratio: 4/3; }
-.creature figcaption { padding: 16px 18px 20px; }
-.creature h3 { font: 600 17px/1.3 "Cinzel", serif; letter-spacing: .08em; color: var(--gold); margin: 0 0 8px; }
-.creature p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-dim); font-style: italic; }
+.traces { list-style: none; padding: 0; margin: 48px auto 0; max-width: 34em; }
+.traces li { font-style: italic; font-size: clamp(20px, 2.2vw, 24px); text-align: center; color: var(--ink); padding: 22px 0; }
+.traces li + li { border-top: 1px solid var(--line); }
 .rule { max-width: 34em; margin: 40px auto 0; text-align: center; color: var(--ink); }
 
 /* more rooms */
@@ -181,8 +176,6 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 @media (max-width: 860px) {
   .level, .level:nth-child(even) { grid-template-columns: 1fr; gap: 18px; }
   .level:nth-child(even) .shot { order: 0; }
-  .creatures { grid-template-columns: 1fr 1fr; }
-  .creature, .creature:nth-child(4) { grid-column: auto; }
   .features { grid-template-columns: 1fr 1fr; }
   .more { grid-template-columns: 1fr 1fr; }
   .more .shot, .more .shot:nth-child(1), .more .shot:nth-child(2) { grid-column: auto; }
@@ -191,7 +184,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 @media (max-width: 560px) {
   body { font-size: 18px; }
   section { padding: 56px 16px; }
-  .creatures, .features, .more { grid-template-columns: 1fr; }
+  .features, .more { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -306,44 +299,14 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 <div class="below">
 <section id="moradores">
   <h2 class="reveal"><span lang="pt">O que mora lá embaixo</span><span lang="en">What lives below</span></h2>
-  <p class="lede reveal"><span lang="pt">Cada um tem seu som, seus passos e suas regras. Nenhum deles é invencível, mas nenhum deles se vence correndo.</span><span lang="en">Each has its own sound, its own footsteps and its own rules. None of them is unbeatable, and none of them is beaten by running.</span></p>
-  <div class="creatures">
-    <figure class="creature reveal">
-      <div class="shot"><img src="img/creature-unwound.jpg" alt="" loading="lazy"></div>
-      <figcaption>
-        <h3><span lang="pt">O desenrolado</span><span lang="en">The unwound</span></h3>
-        <p><span lang="pt">Algo envolto em linho velho está na parede do fundo. As faixas se arrastam atrás dele pelo chão, e continuam, virando a esquina. Ainda está se desenrolando.</span><span lang="en">Something wrapped in old linen stands at the far wall. Its wrappings trail behind it across the floor, and keep going, round the corner. It is still unwinding.</span></p>
-      </figcaption>
-    </figure>
-    <figure class="creature reveal">
-      <div class="shot"><img src="img/creature-chorus.jpg" alt="" loading="lazy"></div>
-      <figcaption>
-        <h3><span lang="pt">O coro canópico</span><span lang="en">The canopic chorus</span></h3>
-        <p><span lang="pt">Quatro jarros em fila, lacrados com chumbo. As tampas são rostos esculpidos, de boca um pouco aberta, como no meio de uma nota. Os rostos estão virados para você, cantarolando.</span><span lang="en">Four jars stand in a row, sealed with lead. Their lids are carved as faces, mouths a little open, as if in the middle of a note. The faces are turned toward you, and humming.</span></p>
-      </figcaption>
-    </figure>
-    <figure class="creature reveal">
-      <div class="shot"><img src="img/creature-listener.jpg" alt="" loading="lazy"></div>
-      <figcaption>
-        <h3><span lang="pt">Aquele que escuta</span><span lang="en">The one that listens</span></h3>
-        <p><span lang="pt">No escuro você tomou a cabeça pela de um chacal. É um rosto de pedra, desbastado e desbastado até ser quase só orelha. Não está olhando para você.</span><span lang="en">From the dark you took the head for a jackal’s. It is a face of stone, cut back and back until it is nearly all ear. It is not looking at you.</span></p>
-      </figcaption>
-    </figure>
-    <figure class="creature reveal">
-      <div class="shot"><img src="img/creature-scribe.jpg" alt="" loading="lazy"></div>
-      <figcaption>
-        <h3><span lang="pt">O escriba de olhos de estrela</span><span lang="en">The star-eyed scribe</span></h3>
-        <p><span lang="pt">Escreve no nada, a pena arranhando como se houvesse papel. A linha que escreve é sempre a mesma, e você percebe que está lendo.</span><span lang="en">It writes on nothing, the pen scratching as if there were paper. The line it writes is the same line, over and over, and you find you are reading it.</span></p>
-      </figcaption>
-    </figure>
-    <figure class="creature reveal">
-      <div class="shot"><img src="img/creature-lidded.jpg" alt="" loading="lazy"></div>
-      <figcaption>
-        <h3><span lang="pt">O tampado</span><span lang="en">The lidded one</span></h3>
-        <p><span lang="pt">Um sarcófago dourado está de pé contra a parede. A tampa deslizou, bem pouco. Algo na fresta está olhando para fora.</span><span lang="en">A gilded sarcophagus stands upright against the wall. The lid has slid aside, very slightly. Something in the gap is looking out.</span></p>
-      </figcaption>
-    </figure>
-  </div>
+  <p class="lede reveal"><span lang="pt">Você não vai vê-los aqui. Cada um tem seu som, seus passos e suas regras, e nenhum deles se vence correndo. Isto é o que eles deixam para trás.</span><span lang="en">You won’t see them here. Each has its own sound, its own footsteps and its own rules, and none of them is beaten by running. This is what they leave behind.</span></p>
+  <ul class="traces">
+    <li class="reveal"><span lang="pt">Só uma faixa de linho, atravessada no chão, e cheiro de resina.</span><span lang="en">Only a strip of linen, lying across the floor, and the smell of resin.</span></li>
+    <li class="reveal"><span lang="pt">Os jarros sumiram. O cantarolar demora mais para ir.</span><span lang="en">The jars are gone. The humming takes longer to go.</span></li>
+    <li class="reveal"><span lang="pt">Pegadas longas e estreitas na areia, e depois nenhuma.</span><span lang="en">Long, narrow footprints in the sand, and then none.</span></li>
+    <li class="reveal"><span lang="pt">Uma pena de junco no chão, a ponta escura. Não de tinta.</span><span lang="en">A reed pen on the floor, its tip dark. Not with ink.</span></li>
+    <li class="reveal"><span lang="pt">O sarcófago está fechado. Você tem quase certeza de que esteve fechado o tempo todo.</span><span lang="en">The sarcophagus is closed. You are almost sure it was closed all along.</span></li>
+  </ul>
   <p class="rule reveal"><span lang="pt">Observe. Escute. Cada coisa tem uma fraqueza, rara e visível, e o jogo ensina cada uma antes de cobrar.</span><span lang="en">Watch. Listen. Each thing has a weakness, rare and visible, and the game teaches each one before it asks.</span></p>
 </section>
 </div>
@@ -456,7 +419,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
   var box = document.getElementById("lightbox"), img = box.querySelector("img"), cap = box.querySelector("p");
   function captionFor(shot) {
     var lang = document.documentElement.className;
-    var host = shot.closest(".level, .creature") || shot;
+    var host = shot.closest(".level") || shot;
     var q = host.querySelector("blockquote, figcaption p, figcaption");
     if (!q) return "";
     var span = q.querySelector('[lang="' + lang + '"]');
