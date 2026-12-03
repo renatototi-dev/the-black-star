@@ -46,6 +46,13 @@ html.pt [lang="en"], html.en [lang="pt"] { display: none !important; }
   background: none; border: 0; padding: 7px 11px; border-radius: 999px; cursor: pointer;
 }
 html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { background: var(--gold); color: #1a140d; }
+.pages {
+  position: fixed; top: 14px; left: 16px; z-index: 20;
+  display: flex; gap: 2px; background: rgba(18,15,12,.7); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; backdrop-filter: blur(4px);
+}
+.pages a { font: 600 13px/1 "Cinzel", serif; letter-spacing: .08em; color: var(--ink-dim); text-decoration: none; padding: 7px 11px; border-radius: 999px; }
+.pages a[aria-current] { background: var(--gold); color: #1a140d; }
 
 /* hero */
 .hero {
@@ -53,7 +60,11 @@ html.pt .lang-switch [data-lang="pt"], html.en .lang-switch [data-lang="en"] { b
   text-align: center; padding: 80px 16px 56px; overflow: hidden;
   background:
     linear-gradient(to bottom, rgba(18,15,12,0) 40%, rgba(18,15,12,.85) 80%, var(--bg) 100%),
-    url("img/star.jpg") center 30% / cover no-repeat;
+    url("img/star.jpg") 69% 30% / cover no-repeat;
+}
+/* the star sits right of centre in the painting: on a tall phone screen keep it in view, above the title */
+@media (max-aspect-ratio: 1/1) {
+  .hero { padding-top: 38vh; background-position: 0 0, 69% 0; }
 }
 .hero h1 {
   font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .12em;
@@ -190,6 +201,10 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 </head>
 <body>
 
+<nav class="pages" aria-label="Páginas / Pages">
+  <a href="./" aria-current="page"><span lang="pt">O jogo</span><span lang="en">The game</span></a>
+  <a href="engine.html"><span lang="pt">O motor</span><span lang="en">The engine</span></a>
+</nav>
 <div class="lang-switch" role="group" aria-label="Idioma / Language">
   <button type="button" data-lang="pt">PT</button>
   <button type="button" data-lang="en">EN</button>
@@ -383,7 +398,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 <footer>
   <p><span lang="pt">Um projeto pessoal de Renato, feito em Rust por passatempo. As imagens desta página são capturas do jogo.</span><span lang="en">A hobby project by Renato, made in Rust. The pictures on this page are taken from the game.</span></p>
   <p><span lang="pt">Sons de Kenney (CC0), Pixabay e dos Sonniss GDC Game Audio Bundles. Fontes Cinzel e EB Garamond (SIL Open Font License). Créditos completos acompanham o jogo.</span><span lang="en">Sounds by Kenney (CC0), Pixabay and the Sonniss GDC Game Audio Bundles. Cinzel and EB Garamond fonts (SIL Open Font License). Full credits ship with the game.</span></p>
-  <p><a href="https://github.com/renatototi-dev/the-black-star/releases"><span lang="pt">Todas as versões</span><span lang="en">All versions</span></a></p>
+  <p><a href="https://github.com/renatototi-dev/the-black-star/releases"><span lang="pt">Todas as versões</span><span lang="en">All versions</span></a> · <a href="engine.html"><span lang="pt">O motor Duat</span><span lang="en">The Duat engine</span></a></p>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem / Picture"><img alt=""><p></p></div>
