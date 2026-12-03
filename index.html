@@ -197,6 +197,13 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
   section { padding: 56px 16px; }
   .features, .more { grid-template-columns: 1fr; }
 }
+
+/* the gold highlight slides between the options */
+.slide > a, .slide > button { position: relative; z-index: 1; background: none !important; transition: color .3s ease; }
+.slide .pill { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--gold); z-index: 0;
+  transition: transform .38s cubic-bezier(.45, 1.35, .55, 1), width .38s cubic-bezier(.45, 1.35, .55, 1); }
+.slide.still .pill { transition: none; }
+@media (prefers-reduced-motion: reduce) { .slide .pill { transition: none; } }
 </style>
 </head>
 <body>
@@ -474,6 +481,50 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
       });
     })
     .catch(function () { /* keep the plain links to the releases page */ });
+})();
+
+// The gold highlight on the top toggles slides to the chosen option.
+(function () {
+  function active(group) {
+    return group.querySelector('a[aria-current]') ||
+      group.querySelector('[data-lang="' + document.documentElement.className + '"]');
+  }
+  var placers = [];
+  function placeAll() { placers.forEach(function (f) { f(); }); }
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { requestAnimationFrame(placeAll); });
+  });
+  document.querySelectorAll(".lang-switch, .pages").forEach(function (group) {
+    var pill = document.createElement("span");
+    pill.className = "pill"; pill.setAttribute("aria-hidden", "true");
+    group.insertBefore(pill, group.firstChild);
+    group.classList.add("slide", "still");
+    function moveTo(el) {
+      if (!el) return;
+      pill.style.width = el.offsetWidth + "px";
+      pill.style.transform = "translateX(" + el.offsetLeft + "px)";
+    }
+    function place() { moveTo(active(group)); }
+    placers.push(place);
+    place();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { group.classList.remove("still"); }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      group.classList.add("still"); place();
+      requestAnimationFrame(function () { group.classList.remove("still"); });
+    });
+    window.addEventListener("resize", place);
+    // between pages: slide first, then go
+    group.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (a.hasAttribute("aria-current") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        group.querySelectorAll("a").forEach(function (x) { x.removeAttribute("aria-current"); });
+        a.setAttribute("aria-current", "page");
+        moveTo(a);
+        setTimeout(function () { location.href = a.href; }, 320);
+      });
+    });
+  });
 })();
 </script>
 </body>
