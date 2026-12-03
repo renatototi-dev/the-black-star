@@ -102,6 +102,10 @@ h2::after { content: ""; display: block; width: 60px; height: 1px; background: v
 .frame b { display: block; font: 600 16px/1.3 "Cinzel", serif; letter-spacing: .06em; color: var(--ink); margin-bottom: 4px; }
 .frame-note { max-width: 38em; margin: 26px auto 0; text-align: center; font-style: italic; color: var(--ink-dim); font-size: 18px; }
 
+.crawl { margin: 40px auto 0; max-width: 820px; }
+.crawl img { width: 100%; border: 1px solid var(--line); border-radius: 3px; }
+.crawl figcaption { font-size: 15px; color: var(--ink-dim); font-style: italic; margin-top: 8px; text-align: center; }
+
 /* textures */
 .textures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
 .textures figure { margin: 0; }
@@ -168,7 +172,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
 <header class="hero">
   <p class="kicker"><span lang="pt">O motor de A Estrela Negra</span><span lang="en">The engine under The Black Star</span></p>
   <h1>Duat</h1>
-  <p class="sub"><span lang="pt">feito em Rust · versão 0.0.1</span><span lang="en">made in Rust · version 0.0.1</span></p>
+  <p class="sub"><span lang="pt">feito em Rust · versão 0.2.0</span><span lang="en">made in Rust · version 0.2.0</span></p>
   <p class="quote"><span lang="pt">Duat era o mundo de baixo dos egípcios, por onde os mortos viajavam à noite. Pareceu o nome certo para o que fica por baixo do jogo.</span><span lang="en">Duat was the Egyptian underworld, where the dead travelled by night. It seemed the right name for what lies beneath the game.</span></p>
 </header>
 
@@ -184,11 +188,12 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
       <h3><span lang="pt">O motor</span><span lang="en">The engine</span></h3>
       <p class="tag"><span lang="pt">sabe fazer, não sabe o quê</span><span lang="en">knows how, not what</span></p>
       <ul>
-        <li><span lang="pt">A janela, as fontes e os dois idiomas</span><span lang="en">The window, the type and the two languages</span></li>
         <li><span lang="pt">A visão em primeira pessoa, na placa de vídeo</span><span lang="en">The first-person view, on the graphics card</span></li>
+        <li><span lang="pt">O gerador de níveis: cavernas, criptas e ocos</span><span lang="en">The level carver: caves, crypts and hollows</span></li>
+        <li><span lang="pt">O som: mixagem com lugar, ecos e música</span><span lang="en">Sound: placed mixing, echoes and music</span></li>
+        <li><span lang="pt">Saves, configurações, teclas e controle</span><span lang="en">Saves, settings, keys and gamepad</span></li>
+        <li><span lang="pt">A janela, as fontes e os idiomas</span><span lang="en">The window, the type and the languages</span></li>
         <li><span lang="pt">Imagens pintadas, texturas e retratos</span><span lang="en">Painted pictures, textures and portraits</span></li>
-        <li><span lang="pt">O campo de visão e o sorteio por semente</span><span lang="en">Line of sight and seeded randomness</span></li>
-        <li><span lang="pt">Trabalho dividido entre os núcleos</span><span lang="en">Work shared across the processor’s cores</span></li>
       </ul>
     </div>
     <div class="half saga">
@@ -208,7 +213,39 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
     <div class="stat"><b>160+</b><span lang="pt">imagens pintadas</span><span lang="en">painted pictures</span></div>
     <div class="stat"><b>34</b><span lang="pt">texturas de parede, chão e teto</span><span lang="en">wall, floor and ceiling textures</span></div>
     <div class="stat"><b>190</b><span lang="pt">gravações de som</span><span lang="en">sound recordings</span></div>
-    <div class="stat"><b>270+</b><span lang="pt">testes automáticos</span><span lang="en">automated tests</span></div>
+    <div class="stat"><b>280+</b><span lang="pt">testes automáticos</span><span lang="en">automated tests</span></div>
+  </div>
+</section>
+
+<section id="sozinho">
+  <h2 class="reveal"><span lang="pt">Agora ele anda sozinho</span><span lang="en">Now it stands on its own</span></h2>
+  <p class="lede reveal"><span lang="pt">Na versão 0.2 o Duat ganhou tudo o que precisava para não depender do jogo. A primeira pessoa, o gerador de níveis e o som saíram do jogo e foram para o motor. E veio junto uma prova: <strong>Crawl</strong>, um jogo bem pequeno num arquivo só, feito apenas com o Duat. Ele cava um nível, deixa você andar por ele em primeira pessoa e pede só uma coisa: achar a escada. Não tem nada da Estrela Negra nele.</span><span lang="en">In version 0.2 Duat got everything it needed to stop leaning on the game. The first-person view, the level carver and the sound moved out of the game and into the engine. And with them came a proof: <strong>Crawl</strong>, a very small game in a single file, made with Duat alone. It carves a level, lets you walk it in first person and asks one thing: find the stairs. There’s nothing of The Black Star in it.</span></p>
+  <figure class="crawl reveal"><img src="img/crawl.jpg" alt="Captura do Crawl: um corredor simples desenhado só pelo motor" loading="lazy"><figcaption><span lang="pt">Crawl, o jogo-exemplo, sem nenhuma arte da Estrela Negra: só as paredes e o chão que o próprio motor sabe desenhar.</span><span lang="en">Crawl, the example game, with no Black Star art at all: just the walls and floor the engine can draw by itself.</span></figcaption></figure>
+  <div class="systems reveal" style="margin-top:44px">
+    <div class="sys">
+      <h3><span lang="pt">Vista, níveis e som no motor</span><span lang="en">View, levels and sound in the engine</span></h3>
+      <p><span lang="pt">O jogo só descreve a cena (a luz, cada casa perto de você, o que está à vista) e o motor desenha. O mesmo vale para os níveis e para o som: o jogo diz o quê, o Duat sabe como.</span><span lang="en">The game only describes the scene (the light, each tile near you, what’s in view) and the engine draws it. Levels and sound work the same way: the game says what, Duat knows how.</span></p>
+    </div>
+    <div class="sys">
+      <h3><span lang="pt">Teclas suas, e controle</span><span lang="en">Your own keys, and a gamepad</span></h3>
+      <p><span lang="pt">O jogo declara as ações (andar, virar, usar) e o jogador troca as teclas como quiser. Um controle chega como essas mesmas teclas, então todo jogo feito no Duat já nasce jogável com ele.</span><span lang="en">The game declares its actions (walk, turn, use) and the player rebinds the keys as they like. A gamepad arrives as those same keys, so every game made on Duat is born playable with one.</span></p>
+    </div>
+    <div class="sys">
+      <h3><span lang="pt">Saves e configurações</span><span lang="en">Saves and settings</span></h3>
+      <p><span lang="pt">O jogo diz o que quer guardar, e o motor lê e escreve: as opções, o volume, o save lacrado contra edições à mão e com a versão do formato.</span><span lang="en">The game says what it wants kept, and the engine reads and writes it: the options, the volume, a save sealed against hand edits and stamped with its format version.</span></p>
+    </div>
+    <div class="sys">
+      <h3><span lang="pt">Os idiomas que o jogo quiser</span><span lang="en">Whatever languages the game wants</span></h3>
+      <p><span lang="pt">O motor não sabe mais que existem português e inglês: cada jogo declara os seus idiomas, e as frases são escritas em todos eles lado a lado.</span><span lang="en">The engine no longer knows there’s Portuguese and English: each game declares its own languages, and every line is written in all of them side by side.</span></p>
+    </div>
+    <div class="sys">
+      <h3><span lang="pt">Recortes de vários lados</span><span lang="en">Cut-outs from every side</span></h3>
+      <p><span lang="pt">Uma figura pode ser pintada de 4 ou 8 lados e em vários quadros. O motor escolhe qual mostrar conforme você a vê de frente, de lado ou de costas, e enquanto ela anda.</span><span lang="en">A figure can be painted from 4 or 8 sides and in several frames. The engine picks which to show as you see it from the front, the side or behind, and as it moves.</span></p>
+    </div>
+    <div class="sys">
+      <h3><span lang="pt">Nenhuma linha do jogo</span><span lang="en">Not one line of the game</span></h3>
+      <p><span lang="pt">A regra do Duat é compilar sozinho, sem uma linha do jogo. Se alguém tentar misturar, o compilador recusa, então a separação não se desfaz com o tempo.</span><span lang="en">Duat’s rule is to build on its own, without a line of the game. Try to mix them and the compiler refuses, so the split can’t wear away over time.</span></p>
+    </div>
   </div>
 </section>
 
@@ -259,7 +296,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
       <p><span lang="pt">Se o texto do jogo fala de um sussurro ou de uma tampa raspando, o som acontece de verdade. O motor não deixa uma frase prometer o que o jogo não entrega.</span><span lang="en">If the game’s text mentions a whisper or a lid grinding, the sound really plays. The engine won’t let a line promise what the game doesn’t deliver.</span></p>
     </div>
     <div class="sys">
-      <h3><span lang="pt">Dois idiomas, o mesmo mundo</span><span lang="en">Two languages, one world</span></h3>
+      <h3><span lang="pt">Troque o idioma no meio do caminho</span><span lang="en">Switch language mid-game</span></h3>
       <p><span lang="pt">Português e inglês escritos lado a lado. Dá para trocar no meio da partida e o mundo continua exatamente igual.</span><span lang="en">Portuguese and English written side by side. Switch mid-game and the world stays exactly the same.</span></p>
     </div>
     <div class="sys">
@@ -279,6 +316,7 @@ footer p { max-width: 44em; margin: 0 auto 10px; }
     <li>minifb <span lang="pt">· janela</span><span lang="en">· window</span></li>
     <li>fontdue <span lang="pt">· fontes</span><span lang="en">· type</span></li>
     <li>rodio <span lang="pt">· som</span><span lang="en">· sound</span></li>
+    <li>gilrs <span lang="pt">· controle</span><span lang="en">· gamepad</span></li>
     <li>crossterm <span lang="pt">· terminal</span><span lang="en">· terminal</span></li>
   </ul>
   <p class="center reveal"><a class="btn" href="./"><span lang="pt">Voltar ao jogo</span><span lang="en">Back to the game</span></a></p>
